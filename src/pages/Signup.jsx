@@ -25,7 +25,7 @@ const Register = () => {
     setMessage('');
 
     try {
-      const response = await fetch('http://localhost:5000/api/register', {
+      const response = await fetch('https://expensetracker-backend-na5h.onrender.com/api/register', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -124,8 +124,8 @@ const Register = () => {
             {/* Message */}
             {message && (
               <div className={`px-4 py-3 rounded-lg text-sm animate-slideDown flex items-center gap-2 ${message.includes('successful')
-                  ? 'bg-green-50 border border-green-200 text-green-600'
-                  : 'bg-red-50 border border-red-200 text-red-600'
+                ? 'bg-green-50 border border-green-200 text-green-600'
+                : 'bg-red-50 border border-red-200 text-red-600'
                 }`}>
                 {message.includes('successful') && <FiCheckCircle className="w-5 h-5" />}
                 {message}

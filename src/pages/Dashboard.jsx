@@ -47,7 +47,7 @@ const Dashboard = () => {
 
   const fetchExpenses = async () => {
     try {
-      const response = await fetch(`http://localhost:5000/api/expenses?user=${userEmail}`);
+      const response = await fetch(`https://expensetracker-backend-na5h.onrender.com/api/expenses?user=${userEmail}`);
       const data = await response.json();
 
       if (data.success) {
@@ -119,7 +119,7 @@ const Dashboard = () => {
     try {
       let response;
       if (editingExpense) {
-        response = await fetch(`http://localhost:5000/api/expenses/${editingExpense._id}`, {
+        response = await fetch(`https://expensetracker-backend-na5h.onrender.com/api/expenses/${editingExpense._id}`, {
           method: 'PUT',
           headers: {
             'Content-Type': 'application/json',
@@ -127,7 +127,7 @@ const Dashboard = () => {
           body: JSON.stringify(expenseData),
         });
       } else {
-        response = await fetch('http://localhost:5000/api/expenses', {
+        response = await fetch('https://expensetracker-backend-na5h.onrender.com/api/expenses', {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
@@ -168,7 +168,7 @@ const Dashboard = () => {
     }
 
     try {
-      const response = await fetch(`http://localhost:5000/api/expenses/${expenseId}`, {
+      const response = await fetch(`https://expensetracker-backend-na5h.onrender.com/api/expenses/${expenseId}`, {
         method: 'DELETE',
       });
 
